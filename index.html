@@ -783,6 +783,18 @@ const APPS = [
       </ul>`,
   },
   {
+    id: 'finanzas',
+    prefix: 'finanzas',
+    icon: 'assets/app/nexora-256.png',
+    accent: '#38bdf8',
+    nombre: 'NEXORA Finanzas',
+    versionLabel: 'v0.1',
+    plat: 'APK · Android',
+    specChips: ['BANDEC y BPA', 'CUP / USD', '100% offline'],
+    desc: 'Control financiero personal desde los SMS bancarios: detecta tarjetas y movimientos, organiza ingresos, gastos y pagos, y genera informes sin introducir datos financieros manualmente.',
+    feats: '<h4>Características principales</h4><b>Registro automático</b><ul><li>Lectura de SMS bancarios compatibles de BANDEC y BPA, incluidas notificaciones de Transfermóvil y EnZona.</li><li>Identificación de tarjetas, cuentas, monedas y operaciones a partir de los mensajes recibidos.</li><li>Clasificación de ingresos, gastos y pagos de servicios, con control de mensajes duplicados.</li><li>Los movimientos que no se pueden asociar con seguridad quedan pendientes de revisión; no alteran los totales hasta resolverse.</li></ul><b>Informes y control</b><ul><li>Informes mensuales y anuales con filtros por período, tarjeta, banco y moneda.</li><li>Exportación de informes en PDF y Excel.</li><li>Conservación del número de transacción para consulta y auditoría.</li></ul><b>Privacidad y respaldo</b><ul><li>Base de datos local cifrada y funcionamiento sin conexión a internet.</li><li>Copias de seguridad cifradas y migración de la información a otro teléfono.</li><li>No requiere introducir manualmente tarjetas, saldos, ingresos ni gastos.</li></ul><b>Instalación</b><ul><li>APK para Android 8.0 o superior. Concede los permisos SMS solicitados para activar la captura automática.</li></ul>',
+  },
+  {
     id: 'rrhh',
     prefix: 'rrhh',
     icon: 'assets/app/rrhh-256.png',
@@ -1112,6 +1124,8 @@ async function cargar() {
       const latest = matches[0] || null;
       let data = null;
       if (latest) {
+        const financeIcon = app.id === 'finanzas' ? latest.assets.find(a => a.name.toLowerCase() === 'nexora-finanzas.webp') : null;
+        if (financeIcon) app.icon = financeIcon.browser_download_url;
         const installers = latest.assets.filter(a => /\.exe$/i.test(a.name) || /\.apk$/i.test(a.name) || /\.zip$/i.test(a.name));
         const withSize = installers.filter(a => a.size >= (1024 * 1024));
         const eligibles = withSize.length ? withSize : installers;
