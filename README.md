@@ -9,6 +9,7 @@ Pagina publica de descargas de la **Suite NEXORA**. Solo **releases autorizados*
 |---|---|---|---|
 | Sistema MultiAlmacen v3 | Windows EXE | `multialmacen-v3.0.*` | `SISTEMA-MULTIALMACEN-V3.0.0` |
 | POS Movil v2 | Android APK | `pos-v2.0.*` | `Sistema-movil-multialmacen` |
+| NEXORA Finanzas | Android APK | `finanzas-v0.1.*` | `NEXORA-Finanzas` |
 | RRHH v1 | Windows EXE | `rrhh-v1.0.*` | `NEXORA_RRHH` |
 
 ## Como funciona
@@ -34,7 +35,7 @@ gh release create rrhh-v1.0.1 release/*.exe --repo black-cuba/nexora-descargas
 
 ## Despliegue automatico (workflows)
 
-Cada repo privado tiene un workflow que en cada build publica el release tambien en este repo, usando un secreto `NEXORA_DEPLOY_TOKEN` (PAT con permiso `repo` del owner `black-cuba`). Ver `build-windows-exe.yml` / `build.yml` de cada repo.
+Cada repo privado tiene un workflow que en cada build publica el release tambien en este repo, usando un secreto `NEXORA_DEPLOY_TOKEN` (PAT con permiso `repo` del owner `black-cuba`). Ver `build-windows-exe.yml` / `build.yml` de cada repo y `android-apk.yml` en NEXORA Finanzas.
 
 ## Licencia
 
